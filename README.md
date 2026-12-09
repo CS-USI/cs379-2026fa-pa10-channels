@@ -1,6 +1,6 @@
 # CS379 PA 10 Channels
 
-**Instructor starter:** https://github.com/cwillpinto/cs379-pa10-channels  
+**Instructor starter:** https://github.com/CS-USI/cs379-2026fa-pa10-channels  
 **Due:** Wednesday, November 4, 2026 at 11:59 PM Central  
 **Task:** [PA_10_Channels.md](PA_10_Channels.md)
 
@@ -35,7 +35,7 @@ work to the instructor repository.
 For direct cloning, create an empty repository under your own account first:
 
 ```sh
-git clone https://github.com/cwillpinto/cs379-pa10-channels
+git clone https://github.com/CS-USI/cs379-2026fa-pa10-channels
 cd cs379-pa10-channels
 git remote rename origin upstream
 git remote add origin <your-student-owned-repository-url>
