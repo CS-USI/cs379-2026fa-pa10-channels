@@ -1,14 +1,11 @@
-"""
-PA 10: Channels -- starter (final PA of the semester).
-
-Complete Channel below, plus the producer/consumer driver at the
-bottom. See the assignment, Part B, for the full requirements.
-Values passed through the channel are GCHeap handles (ints) -- see
-gc_heap.py.
-"""
+# PA 10: Channels - starter (final PA of the semester).
+#
+# Complete Channel below, plus the producer/consumer driver at the
+# bottom. See the assignment, Part B, for the full requirements.
+# Values passed through the channel are GCHeap handles (ints) - see
+# gc_heap.py.
 
 import threading
-from typing import Any, Optional
 
 from gc_heap import GCHeap
 
@@ -16,49 +13,43 @@ _CLOSED_SENTINEL = object()
 
 
 class Channel:
-    def __init__(self, capacity: int, heap: GCHeap) -> None:
+    def __init__(self, capacity, heap):
         # TODO: internal buffer (a deque or list works), a threading.Condition,
         # and a "closed" flag.
         raise NotImplementedError
 
-    def put(self, value: Any) -> None:
-        """
-        Block while the buffer is full. `value` is expected to be a
-        GCHeap handle -- incref it (the channel now holds a reference)
-        BEFORE enqueuing. Wake a waiting get() once space is available.
-        """
+    def put(self, value):
+        # Block while the buffer is full. `value` is expected to be a
+        # GCHeap handle - incref it (the channel now holds a reference)
+        # BEFORE enqueuing. Wake a waiting get() once space is available.
         # TODO
         raise NotImplementedError
 
     def get(self):
-        """
-        Block while the buffer is empty (and not closed). Returns the
-        next value, transferring the channel's reference to the
-        caller (do NOT decref here -- the caller now owns that
-        reference and is responsible for eventually releasing it).
-        On an empty, closed channel, return the sentinel from
-        `Channel.CLOSED` instead of blocking forever.
-        """
+        # Block while the buffer is empty (and not closed). Returns the
+        # next value, transferring the channel's reference to the
+        # caller (do NOT decref here - the caller now owns that
+        # reference and is responsible for eventually releasing it).
+        # On an empty, closed channel, return the sentinel from
+        # `Channel.CLOSED` instead of blocking forever.
         # TODO
         raise NotImplementedError
 
-    def close(self) -> None:
-        """Mark closed and wake every blocked thread."""
+    def close(self):
+        # Mark closed and wake every blocked thread.
         # TODO
         raise NotImplementedError
 
     CLOSED = _CLOSED_SENTINEL
 
 
-def producer_consumer_driver(heap: GCHeap, values: list, channel: Channel, num_consumers: int = 1):
-    """
-    Given: a driver you can use as-is (or adapt) for your own testing.
-    One producer thread allocates + puts each value in `values` onto
-    `channel`, then closes it. `num_consumers` consumer threads pull
-    handles off, look up and record their value, then release their
-    transferred reference, exiting cleanly on the CLOSED sentinel.
-    Returns the list of delivered (handle, value) pairs.
-    """
+def producer_consumer_driver(heap, values, channel, num_consumers=1):
+    # Given: a driver you can use as-is (or adapt) for your own testing.
+    # One producer thread allocates + puts each value in `values` onto
+    # `channel`, then closes it. `num_consumers` consumer threads pull
+    # handles off, look up and record their value, then release their
+    # transferred reference, exiting cleanly on the CLOSED sentinel.
+    # Returns the list of delivered (handle, value) pairs.
     delivered = []
     delivered_lock = threading.Lock()
 

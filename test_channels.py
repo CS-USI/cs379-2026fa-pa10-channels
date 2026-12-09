@@ -1,9 +1,7 @@
-"""
-PA 10: Channels -- verification suite (final PA of the semester).
-
-Run: python test_channels.py
-Prints CHANNEL_SYNC_VERIFIED only if every check below passes.
-"""
+# PA 10: Channels - verification suite (final PA of the semester).
+#
+# Run: python test_channels.py
+# Prints CHANNEL_SYNC_VERIFIED only if every check below passes.
 
 import sys
 import threading
@@ -13,15 +11,15 @@ from channels import Channel, producer_consumer_driver
 from gc_heap import GCHeap
 
 
-def check(label: str, condition: bool, failures: list) -> None:
+def check(label, condition, failures):
     status = "PASS" if condition else "FAIL"
     print(f"  [{status}] {label}")
     if not condition:
         failures.append(label)
 
 
-def bounded_trace_test(failures: list) -> None:
-    """Part A, Question 1: capacity 2, P.put(1),put(2),put(3)[blocks], C.get(),get()."""
+def bounded_trace_test(failures):
+    # Part A, Question 1: capacity 2, P.put(1),put(2),put(3)[blocks], C.get(),get().
     heap = GCHeap()
     ch = Channel(capacity=2, heap=heap)
 
@@ -32,7 +30,7 @@ def bounded_trace_test(failures: list) -> None:
     put3_done = threading.Event()
 
     def put_third():
-        ch.put(h3)  # buffer is full (h1, h2) -- this must block
+        ch.put(h3)  # buffer is full (h1, h2) - this must block
         put3_done.set()
 
     t = threading.Thread(target=put_third)
@@ -55,7 +53,7 @@ def bounded_trace_test(failures: list) -> None:
     check("bounded trace releases all references", heap.live_count() == 0, failures)
 
 
-def close_semantics_test(failures: list) -> None:
+def close_semantics_test(failures):
     heap = GCHeap()
     ch = Channel(capacity=1, heap=heap)
     ch.close()
@@ -102,7 +100,7 @@ def close_semantics_test(failures: list) -> None:
     check("closed put path leaves no live handles", heap.live_count() == 0, failures)
 
 
-def stress_test(failures: list, num_values: int = 300, num_consumers: int = 5) -> None:
+def stress_test(failures, num_values=300, num_consumers=5):
     heap = GCHeap()
     ch = Channel(capacity=1, heap=heap)  # smallest possible buffer -> maximum contention
     values = list(range(num_values))
@@ -114,8 +112,8 @@ def stress_test(failures: list, num_values: int = 300, num_consumers: int = 5) -
     check("GCHeap is fully drained after the run (no leaked references, nothing left buffered)", heap.live_count() == 0, failures)
 
 
-def main() -> int:
-    failures: list = []
+def main():
+    failures = []
 
     print("Replaying the Part A, Question 1 bounded put/get trace...\n")
     bounded_trace_test(failures)
